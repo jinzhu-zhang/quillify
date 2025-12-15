@@ -1,0 +1,176 @@
+﻿/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+
+
+
+a.navbar-brand {
+  color: lightskyblue;
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+a.brandbutton {
+    color: lightskyblue;
+    white-space: normal;
+    text-align: center;
+    word-break: break-all;
+    position: center;
+}
+
+a {
+  color: #0077cc;
+}
+
+.btn-primary {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.border-top {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy {
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+header {
+    position: -webkit-sticky; /* Safari */
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background: #b4c1ff;
+    white-space: nowrap;
+    z-index: 100;
+}
+
+
+
+.footer {
+    background: #f0c5b7;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+canvas {
+    display: block;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    z-index: 3;
+}
+
+.event_pass_through {
+    pointer-events: none;
+}
+
+.colorlabel {
+    position: absolute;
+    top: 100px;
+    left: 200px;
+    z-index: 2;
+}
+
+.slidercontainer {
+    width: 100%;
+    z-index: 7;
+}
+
+.slider {
+    -webkit-appearance: none;
+    width: 20%;
+    height: 10px;
+    background: #FFFFFF;
+    opacity: 0.7;
+    -webkit-transition: .2s;
+    transition: opacity .2s;
+}
+
+.slider:hover {
+    opacity: 1;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #000000;
+}
+
+.optionTools {
+    top: 150px;
+    left: 300px;
+    z-index: 8;
+}
+
+.clearCanvas {
+    top: 150px;
+    left: 100px;
+    z-index: 5;
+}
+
+#toggleButton {
+    background-image: url('Pictures/quill.png');
+    background-size: cover;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    padding: 15px;
+}
+
+.collapsible {
+    background-color: #777;
+    color: white;
+    cursor: pointer;
+    padding: 5px;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 15px;
+}
+
+.active, .collapsible:hover {
+    background-color: #555;
+}
+
+.stickyNoteContent {
+    position: absolute;
+    top: 80px;
+    padding: 0 18px;
+    overflow: hidden;
+}
+
+.visible {
+    display: none;
+}

@@ -1,0 +1,253 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+
+<html lang="en">
+<head><!DOCTYPE html>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - QuillifyEdu</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/QuillifyEdu.styles.css" asp-append-version="true" />
+
+
+    <style>
+        body {
+            background: #C5CFFF;
+        }
+
+    </style>
+    
+</head>
+<body>
+
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <header>
+            <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow mb-3">
+
+                    <a class="navbar-brand" asp-area="" asp-page="/NotesHome">Quillify</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <button id="toggleButton" title="Toggle Scribble Models"></button>
+
+                    <button id="StickyToggle" type="button">Sticky Note</button>
+
+                    <input class="nav-item" type="color" id="colourPicker" onchange="changeColorMode()">
+                    <button id="clearcan" class="clearCanvas">Clear Canvas</button>
+                    <button class="optionTools" id="brush">Brush</button>
+                    <button class="optionTools" id="eraser">Eraser</button>
+                    <div class="slidercontainer">
+                        <input type="range" min="1" max="50" value="2" class="slider" id="myRange" onchange="changeBrushSize()">
+                        <p>Brush Size: <span id="demo"></span></p>
+                    </div>
+                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                        <ul class="navbar-nav flex-grow-1">
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-page="/NotesHome">Cornell Notes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-page="/DefaultHome">Default Notes</a>
+                            </li>
+                        </ul>
+
+                        <partial name="_LoginPartial" />
+                    </div>
+
+
+            </nav>
+        </header>
+
+        <canvas id="drawCanvas" class="event_pass_through"></canvas>
+        
+    }
+    else
+    {
+        <header>
+            <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow mb-3">
+                <div class="container">
+                    <a class="navbar-brand" asp-area="" asp-page="/Index">Quillify</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                        <ul class="navbar-nav flex-grow-1">
+                        </ul>
+                        <partial name="_LoginPartial" />
+
+                    </div>
+
+                </div>
+            </nav>
+        </header>
+    }
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <div id="StickyNote" class="stickyNoteContent visible" >
+        <textarea>Type here</textarea>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        const canvas = document.getElementById('drawCanvas');
+        const context = canvas.getContext('2d');
+        const toggleButton = document.getElementById('toggleButton');
+        const clearCanvas = document.getElementById('clearcan')
+        const eraser = document.getElementById('eraser')
+        const brush = document.getElementById('brush')
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let isDrawing = false;
+        let scribbleMode = false;
+        let StickyMode = false;
+        let lastX = 0;
+        let lastY = 0;
+        let penColour = "#000000";
+        let colorMode = 'text'; // Default to text color change
+        let brushSize = 2;
+        let selectedTool = "brush"; //default to brush
+        console.log(selectedTool)
+
+        var slider = document.getElementById("myRange");
+        var output = document.getElementById("demo");
+        output.innerHTML = slider.value;
+        slider.oninput = function () {
+            output.innerHTML = this.value;
+        }
+
+        function changeBrushSize() {
+            brushSize = document.getElementById("myRange").value;
+        }
+
+        function changeSelectedTool() {
+            selectedTool = document.getElementsByClassName("optionTools");
+        }
+
+
+        function startDrawing(e) {
+            isDrawing = true;
+            [lastX, lastY] = [e.offsetX, e.offsetY];
+        }
+
+        function draw(e) {
+            console.log(selectedTool);
+            if (!isDrawing || !scribbleMode) return;
+
+            if (selectedTool === "eraser") {
+                context.globalCompositeOperation = 'destination-out'; //set to erase mode (removes pixels)
+                context.lineWidth = brushSize;
+            } else if (selectedTool === "brush") {
+                context.globalCompositeOperation = 'source-over'; //sets it back to default drawing mode
+                context.strokeStyle = penColour;
+                context.lineWidth = brushSize;
+            }
+
+            context.lineWidth = brushSize;  //can change pen size here
+            drawCircles(context, lastX, lastY, e.offsetX, e.offsetY, brushSize);
+            [lastX, lastY] = [e.offsetX, e.offsetY];
+        }
+
+        function drawCircles(context, lastX, lastY, newX, newY, brushSize) {
+            const distance = Math.sqrt(Math.pow(newX - lastX, 2) + Math.pow(newY - lastY, 2));
+            const steps = distance / (brushSize / 8); // make the second denominator bigger for more consistent line
+            const xStep = (newX - lastX) / steps;
+            const yStep = (newY - lastY) / steps;
+
+            for (let i = 0; i <= steps; i++) {
+                const x = lastX + xStep * i;
+                const y = lastY + yStep * i;
+
+                context.beginPath();
+                context.arc(x, y, brushSize / 2, 0, Math.PI * 2); // circles with radius of half brush size
+                context.fillStyle = context.strokeStyle; // current color
+                context.fill();
+            }
+        }
+
+
+
+        function changeColorMode() {
+            if (colorMode === 'text') {
+                penColour = document.getElementById("colourPicker").value;
+                colorMode = 'pen';
+            }
+            }
+
+        clearCanvas.addEventListener("click", () => {
+            context.clearRect(0, 0, canvas.width, canvas.height)
+        })
+ 
+
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', () => isDrawing = false);
+        canvas.addEventListener('mouseout', () => isDrawing = false);
+
+        toggleButton.addEventListener('click', () => {
+            scribbleMode = !scribbleMode
+            if (scribbleMode) {
+                canvas.classList.remove("event_pass_through");
+            } else {
+                canvas.classList.add("event_pass_through");
+            }
+        });
+
+        StickyToggle.addEventListener('click', () => {
+            StickyMode = !StickyMode;
+            StickyToggle.textContent = StickyMode ? 'Disable Note' : 'Enable Note';
+            if (StickyMode) {
+                StickyNote.classList.remove("visible");
+            } else {
+                StickyNote.classList.add("visible");
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        eraser.addEventListener('click', () => {
+            selectedTool = "eraser";
+        });
+
+        brush.addEventListener('click', () => {
+            selectedTool = "brush";
+        })
+
+        //sticky note stuff
+        var coll = document.getElementsByClassName("collapsible");
+        var i;
+
+        for (i = 0; i < coll.length; i++) {
+            coll[i].addEventListener("click", function () {
+                this.classList.toggle("active");
+                var content = this.nextElementSibling;
+                if (content.style.display === "block") {
+                    content.style.display = "none";
+                } else {
+                    content.style.display = "block";
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
+

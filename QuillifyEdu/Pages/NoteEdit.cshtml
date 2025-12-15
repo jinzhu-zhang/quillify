@@ -1,0 +1,706 @@
+﻿@page
+@model QuillifyEdu.Pages.NotesData.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Draw</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        canvas {
+            display: block;
+            position: absolute;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            z-index: 3;
+        }
+
+        .event_pass_through {
+            pointer-events: none;
+        }
+
+        .title_container {
+            position: absolute;
+            top: 90px;
+            left: 500px;
+            display: flex;
+            width: 50%;
+            height: 60px;
+        }
+
+        .title-input {
+            width: 80%;
+            max-width: 400px;
+            padding: 10px;
+            background-color: #C5CFFF;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .colorlabel {
+            position: absolute;
+            top: 100px;
+            left: 200px;
+            z-index: 2;
+        }
+
+        .colorpicker {
+            position: absolute;
+            top: 100px;
+            left: 300px;
+            z-index: 4;
+        }
+
+        .textbox1 {
+            position: absolute;
+            top: 175px;
+            left: 150px;
+            width: 400px;
+            height: 600px;
+            z-index: 2;
+            color: black; /* default text color */
+        }
+
+        .textbox2 {
+            position: absolute;
+            top: 175px;
+            left: 650px;
+            width: 750px;
+            height: 600px;
+            z-index: 2;
+            color: black; /* default text color */
+        }
+
+        .textbox3 {
+            position: absolute;
+            top: 825px;
+            left: 150px;
+            width: 1250px;
+            height: 200px;
+            z-index: 2;
+            color: black;
+        }
+
+        .slidercontainer {
+            width: 100%;
+            z-index: 8;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width:20%;
+            height: 10px;
+            background: #FFFFFF;
+            opacity: 0.7;
+            -webkit-transition: .2s;
+            transition: opacity .2s;
+        }
+
+        .slider:hover {
+            opacity: 1;
+        }
+
+        .top-right {
+            position:absolute;
+            left: 1250px;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #000000;
+        }
+
+        .optionTools {
+            top: 150px;
+            left: 300px;
+        }
+
+        .clearCanvas {
+            top: 150px;
+            left: 100px;
+            z-index: 5;
+        }
+
+        .dropButton1 {
+            position: absolute;
+            left: 420px;
+            top: 0px;
+            background-color: #3498DB;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            z-index: 7;
+        }
+
+            .dropButton1:hover, .dropButton1:focus {
+                background-color: #2980B9;
+            }
+
+
+        .selectBackground1 {
+            position: relative;
+            display: inline-block;
+        }
+
+        .backgroundOptions1 {
+            display: none;
+            position: absolute;
+            left: 400px;
+            top: 52px;
+            padding: 10px;
+            background-color: #f1f1f1;
+            min-width: 50px;
+            z-index: 5;
+        }
+
+            .backgroundOptions1 a {
+                color: black;
+                padding: 12px 16px;
+                text-decoration: none;
+                display: block;
+            }
+
+                .backgroundOptions1 a:hover {
+                    background-color: #ddd;
+                }
+
+        .show {
+            display: block;
+        }
+
+        .grid1bg {
+            background-image: url('../../Pictures/ctxt1_grid.png');
+        }
+
+        .line1bg {
+            background-image: url('../../Pictures/ctxt1_lines.png');
+        }
+
+        .blank1bg {
+            background-image: url('../../Pictures/ctxt1_blank.png');
+        }
+
+        .dots1bg {
+            background-image: url('../../Pictures/ctxt1_dots.png');
+        }
+
+        .hex1bg {
+            background-image: url('../../Pictures/ctxt1_hex.png');
+        }
+
+
+		#blank1 {
+			border: none;
+		}
+
+		#lines1 {
+			border: none;
+		}
+
+		#dots1 {
+			border: none;
+		}
+
+		#hex1 {
+			border: none;
+		}
+
+		#grid1 {
+			border: none;
+		}
+
+        .dropButton2 {
+            position: absolute;
+            left: 1265px;
+            top: 0px;
+            background-color: #3498DB;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            z-index: 9;
+        }
+
+            .dropButton2:hover, .dropButton2:focus {
+                background-color: #2980B9;
+            }
+
+
+        .selectBackground2 {
+            position: relative;
+            display: inline-block;
+        }
+
+        .backgroundOptions2 {
+            display: none;
+            position: absolute;
+            left: 1240px;
+            top: 50px;
+            padding: 10px;
+            background-color: #f1f1f1;
+            min-width: 50px;
+            z-index: 5;
+        }
+
+            .backgroundOptions2 a {
+                color: black;
+                padding: 12px 16px;
+                text-decoration: none;
+                display: block;
+            }
+
+                .backgroundOptions2 a:hover {
+                    background-color: #ddd;
+                }
+
+        .show {
+            display: block;
+        }
+
+        .grid2bg {
+            background-image: url('../../Pictures/ctxt2_grid.png');
+        }
+
+        .line2bg {
+            background-image: url('../../Pictures/ctxt2_lines.png');
+        }
+
+        .blank2bg {
+            background-image: url('../../Pictures/ctxt2_blank.png');
+        }
+
+        .dots2bg {
+            background-image: url('../../Pictures/ctxt2_dots.png');
+        }
+
+        .hex2bg {
+            background-image: url('../../Pictures/ctxt2_hex.png');
+        }
+
+        #blank2 {
+            border: none;
+        }
+
+        #lines2 {
+            border: none;
+        }
+
+        #dots2 {
+            border: none;
+        }
+
+        #hex2 {
+            border: none;
+        }
+
+        #grid2 {
+            border: none;
+        }
+
+
+
+        .dropButton3 {
+            position: absolute;
+            left: 1265px;
+            top: 650px;
+            background-color: #3498DB;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            z-index: 9;
+        }
+
+            .dropButton3:hover, .dropButton3:focus {
+                background-color: #2980B9;
+            }
+
+
+        .selectBackground3 {
+            position: relative;
+            display: inline-block;
+        }
+
+        .backgroundOptions3 {
+            display: none;
+            position: absolute;
+            left: 1240px;
+            top: 700px;
+            padding: 10px;
+            background-color: #f1f1f1;
+            min-width: 50px;
+            z-index: 5;
+        }
+
+            .backgroundOptions3 a {
+                color: black;
+                padding: 12px 16px;
+                text-decoration: none;
+                display: block;
+            }
+
+                .backgroundOptions3 a:hover {
+                    background-color: #ddd;
+                }
+
+        .show {
+            display: block;
+        }
+
+        .grid3bg {
+            background-image: url('../../Pictures/ctxt3_grid.png');
+        }
+
+        .line3bg {
+            background-image: url('../../Pictures/ctxt3_lines.png');
+        }
+
+        .blank3bg {
+            background-image: url('../../Pictures/ctxt3_blank.png');
+        }
+
+        .dots3bg {
+            background-image: url('../../Pictures/ctxt3_dots.png');
+        }
+
+        .hex3bg {
+            background-image: url('../../Pictures/ctxt3_hex.png');
+        }
+
+        #blank3 {
+            border: none;
+        }
+
+        #lines3 {
+            border: none;
+        }
+
+        #dots3 {
+            border: none;
+        }
+
+        #hex3 {
+            border: none;
+        }
+
+        #grid3 {
+            border: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="row">
+        <div class="col-md-4">
+            <form method="post">
+                <input type="hidden" asp-for="Notes.UserId" value=@User.Identity?.Name>
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="Notes.Id" />
+
+                <div class="form-group">
+                    <div -class="title_container">
+                        <input asp-for="Notes.Titlebox1" type='text' class="title-input" placeholder="Enter title"/>
+                    </div>
+                    <span asp-validation-for="Notes.Titlebox1" c1lass="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <textarea asp-for="Notes.TextAreaContent" id="tx1" class="textbox1" placeholder="Type here"></textarea>
+                    <span asp-validation-for="Notes.TextAreaContent" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <textarea asp-for="Notes.textbox2" id="tx2" class="textbox2" placeholder="Type here"></textarea>
+                    <span asp-validation-for="Notes.textbox2" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <textarea asp-for="Notes.textbox3" id="tx3" class="textbox3" placeholder="Type here"></textarea>
+                    <span asp-validation-for="Notes.textbox3" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Save" class="btn btn-primary top-right"/>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="selectBackground1">
+        <button onclick="backgroundSelect1()" class="dropButton1">V</button>
+        <div id="backgroundTypes1" class="backgroundOptions1">
+            <button type="button" onclick="show('blank1')" id="blank1">Blank</button>
+            <br>
+            <button type="button" onclick="show('lines1')" id="lines1">Lines</button>
+            <br>
+            <button type="button" onclick="show('dots1')" id="dots1">Dots</button>
+            <br>
+            <button type="button" onclick="show('hex1')" id="hex1">Hex</button>
+            <br>
+            <button type="button" onclick="show('grid1')" id="grid1">Grid</button>
+        </div>
+        <img id="image1" src="" />
+    </div>
+
+    <div class="selectBackground2">
+        <button onclick="backgroundSelect2()" class="dropButton2">V</button>
+        <div id="backgroundTypes2" class="backgroundOptions2">
+            <button type="button" onclick="show2('blank2')" id="blank2">Blank</button>
+            <br>
+            <button type="button" onclick="show2('lines2')" id="lines2">Lines</button>
+            <br>
+            <button type="button" onclick="show2('dots2')" id="dots2">Dots</button>
+            <br>
+            <button type="button" onclick="show2('hex2')" id="hex2">Hex</button>
+            <br>
+            <button type="button" onclick="show2('grid2')" id="grid2">Grid</button>
+        </div>
+        <img id="image2" src="" />
+    </div>
+
+    <div class="selectBackground3">
+        <button onclick="backgroundSelect3()" class="dropButton3">V</button>
+        <div id="backgroundTypes3" class="backgroundOptions3">
+            <button type="button" onclick="show3('blank3')" id="blank3">Blank</button>
+            <br>
+            <button type="button" onclick="show3('lines3')" id="lines3">Lines</button>
+            <br>
+            <button type="button" onclick="show3('dots3')" id="dots3">Dots</button>
+            <br>
+            <button type="button" onclick="show3('hex3')" id="hex3">Hex</button>
+            <br>
+            <button type="button" onclick="show3('grid3')" id="grid3">Grid</button>
+        </div>
+        <img id="image3" src="" />
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+    }
+
+    <script>
+        const textbox1 = document.querySelector('.textbox1');
+        const textbox2 = document.querySelector('.textbox2');
+
+        //slider stuff
+        var slider = document.getElementById("myRange");
+        var output = document.getElementById("demo");
+        output.innerHTML = slider.value;
+        slider.oninput = function () {
+            output.innerHTML = this.value;
+        }
+
+        
+        function changeColorMode() {
+            if (colorMode === 'text') {
+                penColour = document.getElementById("colourPicker").value;
+                textbox1.style.color = penColour;
+                textbox2.style.color = penColour;
+                colorMode = 'pen';
+            } else {
+                penColour = document.getElementById("colourPicker").value;
+                colorMode = 'text';
+            }
+        }
+
+        function changeBrushSize() {
+            brushSize = document.getElementById("myRange").value;
+        }
+
+        //textbox1 background selection
+        //when the user clicks on the button, toggle between hiding and showing the dropdown content
+        function backgroundSelect1() {
+            backgroundType1 = document.getElementById("backgroundTypes1").classList.toggle("show");
+
+        }
+
+        //close the dropdown menu if the user clicks outside of it
+        window.onclick = function (event) {
+            if (!event.target.matches('.dropButton1') && !event.target.matches('.backgroundOptions1') && !event.target.closest('.selectBackground1')) {
+                var dropdowns1 = document.getElementsByClassName("backgroundOptions1");
+                var i;
+                for (i = 0; i < dropdowns1.length; i++) {
+                    var openDropdown1 = dropdowns1[i];
+                    if (openDropdown1.classList.contains('show')) {
+                        openDropdown1.classList.remove('show');
+                    }
+                }
+            } 
+            else if (!event.target.matches('.dropButton2') && !event.target.matches('.backgroundOptions2') && !event.target.closest('.selectBackground2')) {
+                var dropdowns2 = document.getElementsByClassName("backgroundOptions2");
+                var i;
+                for (i = 0; i < dropdowns2.length; i++) {
+                    var openDropdown2 = dropdowns2[i];
+                    console.log(2)
+                    if (openDropdown2.classList.contains('show')) {
+                        openDropdown2.classList.remove('show');
+                    }
+                }
+            } 
+            else if (!event.target.matches('.dropButton3') && !event.target.matches('.backgroundOptions3') && !event.target.closest('.selectBackground3')) {
+                var dropdowns3 = document.getElementsByClassName("backgroundOptions3");
+                var i;
+                for (i = 0; i < dropdowns3.length; i++) {
+                    var openDropdown3 = dropdowns3[i];
+                    console.log(3)
+
+                    if (openDropdown3.classList.contains('show')) {
+                        openDropdown3.classList.remove('show');
+                    }
+                }
+            }
+        }
+
+        let grid1 = document.getElementById("grid1")
+        let lines1 = document.getElementById("lines1")
+        let blank1 = document.getElementById("blank1")
+        let dots1 = document.getElementById("dots1")
+        let hex1 = document.getElementById("hex1")
+
+        //shows the background the user selects
+        function show(backgroundType1) {
+            tx1.classList.remove("line1bg")
+            tx1.classList.remove("grid1bg")
+            tx1.classList.remove("blank1bg")
+            tx1.classList.remove("dots1bg")
+            tx1.classList.remove("hex1bg")
+            //get background type and change value of src
+            let image1 = document.getElementById("image1");
+
+            if (backgroundType1 == "grid1") {
+                tx1.classList.add("grid1bg")
+            }
+
+            else if (backgroundType1 == "lines1") {
+                tx1.classList.add("line1bg")
+            }
+
+            else if (backgroundType1 == "blank1") {
+                tx1.classList.add("blank1bg")
+            }
+
+            else if (backgroundType1 == "dots1") {
+                tx1.classList.add("dots1bg")
+            }
+
+            else if (backgroundType1 == "hex1") {
+                tx1.classList.add("hex1bg")
+            }
+        }
+
+
+
+        //textbox2
+        function backgroundSelect2() {
+
+            backgroundType2 = document.getElementById("backgroundTypes2").classList.toggle("show");
+
+        }
+
+        let grid2 = document.getElementById("grid2")
+        let lines2 = document.getElementById("lines2")
+        let blank2 = document.getElementById("blank2")
+        let dots2 = document.getElementById("dots2")
+        let hex2 = document.getElementById("hex2")
+
+        function show2(backgroundType2) {
+            tx2.classList.remove("line2bg")
+            tx2.classList.remove("grid2bg")
+            tx2.classList.remove("blank2bg")
+            tx2.classList.remove("dots2bg")
+            tx2.classList.remove("hex2bg")
+            //get background type and change value of src
+            let image2 = document.getElementById("image2");
+
+            if (backgroundType2 == "grid2") {
+                tx2.classList.add("grid2bg")
+            }
+
+            else if (backgroundType2 == "lines2") {
+                tx2.classList.add("line2bg")
+
+            }
+
+            else if (backgroundType2 == "blank2") {
+                tx2.classList.add("blank2bg")
+            }
+
+            else if (backgroundType2 == "dots2") {
+                tx2.classList.add("dots2bg")
+            }
+
+            else if (backgroundType2 == "hex2") {
+                tx2.classList.add("hex2bg")
+            }
+        }
+
+
+        //textbox3
+        function backgroundSelect3() {
+            backgroundType3 = document.getElementById("backgroundTypes3").classList.toggle("show");
+
+        }
+
+        let grid3 = document.getElementById("grid3")
+        let lines3 = document.getElementById("lines3")
+        let blank3 = document.getElementById("blank3")
+        let dots3 = document.getElementById("dots3")
+        let hex3 = document.getElementById("hex3")
+
+        function show3(backgroundType3) {
+            tx3.classList.remove("line3bg")
+            tx3.classList.remove("grid3bg")
+            tx3.classList.remove("blank3bg")
+            tx3.classList.remove("dots3bg")
+            tx3.classList.remove("hex3bg")
+            //get background type and change value of src
+            let image3 = document.getElementById("image3");
+
+            if (backgroundType3 == "grid3") {
+                tx3.classList.add("grid3bg")
+            }
+
+            else if (backgroundType3 == "lines3") {
+                tx3.classList.add("line3bg")
+
+            }
+
+            else if (backgroundType3 == "blank3") {
+                tx3.classList.add("blank3bg")
+            }
+
+            else if (backgroundType3 == "dots3") {
+                tx3.classList.add("dots3bg")
+            }
+
+            else if (backgroundType3 == "hex3") {
+                tx3.classList.add("hex3bg")
+            }
+        }
+
+    </script>
+</body>
+</html>
+

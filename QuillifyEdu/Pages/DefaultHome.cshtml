@@ -1,0 +1,75 @@
+﻿@page
+@model QuillifyEdu.Model.IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <div class="text-center">
+    <h1 class="display-4">Hello @User.Identity?.Name!</h1>
+    <p>Create new notes here.</p>
+    </div>
+
+    <p>
+        <a asp-page="/Model/Create">Create New Default</a>
+    </p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.DefaultNote[0].Titlebox1)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.DefaultNote[0].textbox1)
+                </th>
+
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.DefaultNote)
+            {
+                @if (User.Identity?.Name == item.UserId) //This checks that only item's belonging to this user shows up from the database.
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Titlebox1)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.textbox1)
+                        </td>
+                        <td>
+                            <a asp-page="./Model/Edit" asp-route-id="@item.Id">Edit</a> |
+                            <a asp-page="./Model/Delete" asp-route-id="@item.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+
+                @if (User.Identity?.Name == item.shared) //This checks that only item's belonging to this user shows up from the database.
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Titlebox1)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.textbox1)
+                        </td>
+                        <td>
+                            <a asp-page="./Model/Edit" asp-route-id="@item.Id">Edit</a> |
+                            <a asp-page="./Model/Delete" asp-route-id="@item.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</body>
+
+</html>

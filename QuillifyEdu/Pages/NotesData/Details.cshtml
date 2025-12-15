@@ -1,0 +1,43 @@
+﻿@page
+@model QuillifyEdu.Pages.NotesData.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Notes</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Notes.Titlebox1)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Notes.Titlebox1)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Notes.ReleaseDate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Notes.ReleaseDate)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Notes.TextAreaContent)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Notes.TextAreaContent)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Notes.Price)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Notes.Price)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Notes.Id">Edit</a> |
+    <a asp-page="./Index">Back to List</a>
+</div>

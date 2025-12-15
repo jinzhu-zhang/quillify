@@ -1,0 +1,138 @@
+﻿@page
+@model QuillifyEdu.Pages.NotesData.IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        .dropdown {
+            min-width: 15em;
+            max-width: 50em;
+            position: fixed;
+            bottom: 2em;
+            right: 2em;
+            margin: 2em;
+        }
+        .dropdown * {
+            box-sizing: border-box;
+        }
+
+        .select {
+            background: #FFD8B0; /* button color */
+            color:#371010;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px #2a2f3b solid;
+            border-radius: 0.5em;
+            padding: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .select-clicked {
+            border: 2px #2a2f3b solid;
+            box-shadow: 0 0 0.8em #2a2f3b;
+        }
+
+        .select-hover {
+            background: #fdbe86;
+        }
+
+        .caret {
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 6px solid #ffffff;
+            transition: 0.3s;
+            transform: rotate(180deg);
+        }
+
+        .caret-rotate {
+            transform: rotate(0deg);
+        }
+
+        .menu {
+            list-style: none;
+            padding: 0.2em 0.5em;
+            background: #ffffff;
+            border: 1px #45a19f solid;
+            box-shadow: 0 -0.5em 1em rgba(0, 0, 0, 0.2); /* Change box-shadow position to be above */
+            border-radius: 0.5em;
+            color: #717cb7; /* text color */
+            position: absolute;
+            bottom: 100%; /* Position menu above the dropdown */
+            left: 50%;
+            width: 100%;
+            transform: translateX(-50%);
+            opacity: 0;
+            display: none;
+            transition: 0.2s;
+            z-index: 1;
+        }
+
+.menu li {
+    padding: 0.7em 0.5em;
+    margin: 0.3em 0;
+    border-radius: 0.5em;
+    cursor: pointer;
+} 
+.active {
+    /*which one is curently selected*/
+    background: #fbe7d5;
+}
+
+.menu-open {
+    display: block;
+    opacity: 1;
+}
+
+
+    </style>
+</head>
+
+<body>
+    <div class="text-center">
+    <h1 class="display-4">Hello @User.Identity?.Name!</h1>
+    <p>Create new notes here.</p>
+    </div>
+    <p>
+        <a asp-page="/Note">Create New Cornell</a>
+    </p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Notes[0].Titlebox1)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Notes[0].TextAreaContent)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Notes)
+            {
+                @if (User.Identity?.Name == item.UserId)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Titlebox1)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.TextAreaContent)
+                        </td>
+                        <td>
+                            <a asp-page="./NoteEdit" asp-route-id="@item.Id">Edit</a> |
+                            <a asp-page="./NoteDelete" asp-route-id="@item.Id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</body>

@@ -1,0 +1,243 @@
+﻿@page
+@model QuillifyEdu.Model.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Draw</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        .title_container {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50%;
+            height: 60px;
+        }
+
+        .title-input {
+            width: 80%;
+            max-width: 400px;
+            padding: 10px;
+            background-color: #C5CFFF;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .textbox1 {
+            position: absolute;
+            top: 175px;
+            left: 150px;
+            width: 1250px;
+            height: 1000px;
+            z-index: 2;
+            color: black; /* default text color */
+        }
+
+        .textbox2 {
+            position: absolute;
+            top: 175px;
+            left: 650px;
+            width: 750px;
+            height: 600px;
+            z-index: 2;
+            color: black; /* default text color */
+        }
+
+        .dropButton {
+
+            background-color: #3498DB;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            z-index: 7;
+        }
+
+        .dropButton:hover, .dropButton:focus {
+        background-color: #2980B9;
+        }
+
+
+        .selectBackground {
+            position: relative;
+            display: inline-block;
+        }
+
+        .backgroundOptions {
+            display: none;
+            position: absolute;
+            padding: 10px;
+            background-color: #f1f1f1;
+            min-width: 50px;
+            z-index: 5;
+        }
+
+        .backgroundOptions a {
+            color: black;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .backgroundOptions a:hover {
+            background-color: #ddd;
+        }
+
+        .show {
+            display: block;
+        }
+
+        .gridbg {
+            background-image: url('../../Pictures/grid.png');
+        }
+
+        .linebg {
+            background-image: url('../../Pictures/lines.png');
+        }
+
+        #blank {
+            border: none;
+        }
+
+            #lines {
+                border: none;
+            }
+
+            #dots {
+                border: none;
+            }
+
+            #hex {
+                border: none;
+            }
+
+            #grid {
+                border: none;
+            }
+
+        }
+
+    </style>
+</head>
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <input type="hidden" asp-for="DefaultNote.Id" />
+
+            <input type="hidden" asp-for="DefaultNote.UserId" value=@User.Identity?.Name>
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <div class="title_container">
+                    <input asp-for="DefaultNote.Titlebox1" type='text' class="title-input" placeholder="Enter title" />
+                </div>
+                <span asp-validation-for="DefaultNote.Titlebox1" c1lass="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <textarea asp-for="DefaultNote.textbox1" class="textbox1" id="tx1" placeholder="Type here"></textarea>
+                <span asp-validation-for="DefaultNote.textbox1" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<body>
+    <div class="selectBackground">
+        <button onclick="backgroundSelect()" class="dropButton">V</button>
+        <div id="backgroundTypes" class="backgroundOptions">
+            <button type="button" onclick="show('blank')" id="blank">Blank</button>
+            <br>
+            <button type="button" onclick="show('lines')" id="lines">Lines</button>
+            <br>
+            <button type="button" onclick="show('dots')" id="dots">Dots</button>
+            <br>
+            <button type="button" onclick="show('hex')" id="hex">Hex</button>
+            <br>
+            <button type="button" onclick="show('grid')" id="grid">Grid</button>
+        </div>
+        <img id="image" src="" />
+
+    </div>
+
+    <script>
+        function backgroundSelect() {
+            backgroundType = document.getElementById("backgroundTypes").classList.toggle("show");
+
+        }
+
+        window.onclick = function (event) {
+            if (!event.target.matches('.dropButton') && !event.target.matches('.backgroundOptions') && !event.target.closest('.selectBackground')) {
+                var dropdowns = document.getElementsByClassName("backgroundOptions");
+                var i;
+                for (i = 0; i < dropdowns.length; i++) {
+                    var openDropdown = dropdowns[i];
+                    if (openDropdown.classList.contains('show')) {
+                        openDropdown.classList.remove('show');
+                    }
+                }
+            }
+        }
+
+
+        let grid = document.getElementById("grid")
+        let lines = document.getElementById("lines")
+        let blank = document.getElementById("blank")
+        let dots = document.getElementById("dots")
+        let hex = document.getElementById("hex")
+
+        function show(backgroundType) {
+            tx1.classList.remove("linebg")
+            tx1.classList.remove("gridbg")
+            tx1.classList.remove("blankbg")
+            tx1.classList.remove("dotsbg")
+            tx1.classList.remove("hexbg")
+            //get background type and change value of src
+            let image = document.getElementById("image");
+            if (backgroundType == "grid") {
+                tx1.classList.add("gridbg")
+            }
+
+            else if (backgroundType == "lines") {
+                tx1.classList.add("linebg")
+
+            }
+
+            else if (backgroundType == "blank") {
+                tx1.classList.add("blankbg")
+            }
+
+            else if (backgroundType == "dots") {
+                tx1.classList.add("dotsbg")
+            }
+
+            else if (backgroundType == "hex") {
+                tx1.classList.add("hexbg")
+            }
+        }
+
+
+    </script>
+</body>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

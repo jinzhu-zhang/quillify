@@ -1,0 +1,128 @@
+﻿@page
+@model QuillifyEdu.Pages.NotesData.CreateModel
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Draw</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+
+        .title_container {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 50%;
+            height: 60px;
+        }
+
+        .title-input {
+            width: 80%;
+            max-width: 400px;
+            padding: 10px;
+            background-color: #C5CFFF;
+            font-size: 20px;
+            text-align: center;
+        }
+
+
+        .textbox1 {
+            position: absolute;
+            top: 175px;
+            left: 150px;
+            width: 400px;
+            height: 600px;
+            z-index: 2;
+            color: black; /* default text color */
+        }
+
+        .textbox2 {
+            position: absolute;
+            top: 175px;
+            left: 650px;
+            width: 750px;
+            height: 600px;
+            z-index: 2;
+            color: black; /* default text color */
+        }
+
+        .textbox3 {
+            position: absolute;
+            top: 825px;
+            left: 150px;
+            width: 1250px;
+            height: 200px;
+            z-index: 2;
+            color: black;
+        }
+
+        .slider {
+            -webkit-appearance: none;
+            width:20%;
+            height: 10px;
+            background: #FFFFFF;
+            opacity: 0.7;
+            -webkit-transition: .2s;
+            transition: opacity .2s;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #000000;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="row">
+        <div class="col-md-4">
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <input type="hidden" asp-for="Notes.UserId" value=@User.Identity?.Name>
+                    <div class="title_container">
+                        <input asp-for="Notes.Titlebox1" type='text' class="title-input" placeholder="Enter title"/>
+                    </div>
+                    <span asp-validation-for="Notes.Titlebox1" c1lass="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label a-for="Notes.TextAreaContent" class="control-label"></label>
+                    <textarea asp-for="Notes.TextAreaContent" class="textbox1" placeholder="Type here"></textarea>
+                    <span asp-validation-for="Notes.TextAreaContent" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label a-for="Notes.TextAreaContent" class="control-label"></label>
+                    <textarea asp-for="Notes.textbox2" class="textbox2" placeholder="Type here"></textarea>
+                    <span asp-validation-for="Notes.textbox2" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label a-for="Notes.TextAreaContent" class="control-label"></label>
+                    <textarea asp-for="Notes.textbox3" class="textbox3" placeholder="Type here"></textarea>
+                    <span asp-validation-for="Notes.textbox3" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Save" class="btn btn-primary"/>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+

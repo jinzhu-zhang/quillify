@@ -1,0 +1,61 @@
+﻿@page
+@model QuillifyEdu.Pages.NotesData.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Notes</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <input type="hidden" asp-for="Notes.UserId" value=@User.Identity?.Name>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Notes.Id" />
+            <div class="form-group">
+                <label asp-for="Notes.Titlebox1" class="control-label"></label>
+                <input asp-for="Notes.Titlebox1" class="form-control" />
+                <span asp-validation-for="Notes.Titlebox1" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Notes.ReleaseDate" class="control-label"></label>
+                <input asp-for="Notes.ReleaseDate" class="form-control" />
+                <span asp-validation-for="Notes.ReleaseDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Notes.TextAreaContent" class="control-label"></label>
+                <input asp-for="Notes.TextAreaContent" class="form-control" />
+                <span asp-validation-for="Notes.TextAreaContent" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Notes.Price" class="control-label"></label>
+                <input asp-for="Notes.Price" class="form-control" />
+                <span asp-validation-for="Notes.Price" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Notes.textbox2" class="control-label"></label>
+                <input asp-for="Notes.textbox2" class="form-control" />
+                <span asp-validation-for="Notes.textbox2" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Notes.textbox3" class="control-label"></label>
+                <input asp-for="Notes.textbox3" class="form-control" />
+                <span asp-validation-for="Notes.textbox3" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
